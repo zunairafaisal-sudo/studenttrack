@@ -1,79 +1,96 @@
-<main class="container">
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
 
-    <h1><%= title %></h1>
+<main class="container mt-5 form-page">
 
-    <form method="post" autocomplete="off">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
 
-        <fieldset class="form-group">
+            <h1><%= title %></h1>
+            <p class="form-description">Enter your assignment details below.</p>
 
-            <label>Assignment Title</label>
+            <div class="assignment-form">
 
-            <input type="text" class="form-control"
-                   name="title"
-                   placeholder="Enter assignment title"
-                   required>
+                <form method="post">
 
-        </fieldset>
+                    <fieldset class="form-group">
+                        <label>Assignment Title</label>
+                        <input type="text"
+                               class="form-control"
+                               name="title"
+                               placeholder="Enter assignment title"
+                               required>
+                    </fieldset>
 
-        <fieldset class="form-group">
+                    <fieldset class="form-group">
+                        <label>Course</label>
+                        <input type="text"
+                               class="form-control"
+                               name="course"
+                               placeholder="Enter course name"
+                               required>
+                    </fieldset>
 
-            <label>Course</label>
+                    <fieldset class="form-group">
+                        <label>Due Date</label>
+                        <input type="date"
+                               class="form-control"
+                               name="dueDate"
+                               required>
+                    </fieldset>
 
-            <input type="text" class="form-control"
-                   name="course"
-                   placeholder="Enter course name"
-                   required>
+                    <fieldset class="form-group">
+                        <label>Priority</label>
+                        <select name="priority" class="form-control">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </fieldset>
 
-        </fieldset>
+                    <fieldset class="form-group">
+                        <label>Status</label>
+                        <select name="status" class="form-control">
+                            <option value="Not Started">Not Started</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </fieldset>
 
-        <fieldset class="form-group">
+                    <fieldset class="form-group">
+                        <label>Description</label>
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Enter assignment description"></textarea>
+                    </fieldset>
 
-            <label>Due Date</label>
+                    <br>
 
-            <input type="date" class="form-control"
-                   name="dueDate"
-                   required>
+                    <input type="submit"
+                           class="btn btn-primary"
+                           value="Save Assignment">
 
-        </fieldset>
+                    <input type="reset"
+                           class="btn btn-warning"
+                           value="Reset Form">
 
-        <fieldset class="form-group">
+                    <a href="/assignments" class="btn btn-secondary">
+                        Cancel
+                    </a>
 
-            <label>Priority</label>
+                </form>
 
-            <select name="priority">
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-            </select>
+            </div>
+        </div>
+    </div>
 
-        </fieldset>
-
-        <fieldset class="form-group">
-
-            <label>Status</label>
-
-            <select name="status">
-                <option value="Not Started">Not Started</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-            </select>
-
-        </fieldset>
-
-        <fieldset class="form-group">
-
-            <label>Description</label>
-
-            <textarea name="description" class="form-control"></textarea>
-
-        </fieldset>
-
-        <input type="submit" class="btn btn-success" value="Save Assignment">
-
-        <a href="/assignments">
-            <input type="button" class="btn btn-warning" value="Cancel">
-        </a>
-
-    </form>
 
 </main>
+
+<%- include('../partials/footer.ejs') %>
+
+
+
+
+

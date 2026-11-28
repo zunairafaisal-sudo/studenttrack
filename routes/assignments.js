@@ -4,7 +4,7 @@ let router = express.Router();
 
 let Assignment = require('../models/Assignment');
 
-
+// Display all assignments
 router.get('/', async (req, res, next) => {
     try {
         let assignments = await Assignment.find();
@@ -13,50 +13,20 @@ router.get('/', async (req, res, next) => {
             title: 'My Assignments',
             assignments: assignments
         });
-
-    } catch (error) {
+    }
+    catch (error) {
         return next(error);
     }
 });
 
-
-router.get('/', async (req, res, next) => {
-    try {
-        let assignments = await Assignment.find();
-
-        let totalAssignments = assignments.length;
-        let inProgress = 0;
-        let completed = 0;
-
-        for (let count = 0; count < assignments.length; count++) {
-            if (assignments[count].status == 'In Progress') {
-                inProgress++;
-            }
-
-            if (assignments[count].status == 'Completed') {
-                completed++;
-            }
-        }
-
-        res.render('assignments/index', {
-            title: 'My Assignments',
-            assignments: assignments,
-            totalAssignments: totalAssignments,
-            inProgress: inProgress,
-            completed: completed
-        });
-
-    } catch (error) {
-        return next(error);
-    }
-});
-
-router.get('/add', (req, res) => {
+// Display Add Assignment form
+router.get('/add', (req, res, next) => {
     res.render('assignments/add', {
         title: 'Add Assignment'
     });
 });
 
+// Save new assignment
 router.post('/add', async (req, res, next) => {
     try {
         let newAssignment = new Assignment({
@@ -77,6 +47,7 @@ router.post('/add', async (req, res, next) => {
     }
 });
 
+// Display Edit Assignment form
 router.get('/edit/:id', async (req, res, next) => {
     try {
         let assignment = await Assignment.findById(req.params.id);
@@ -95,6 +66,7 @@ router.get('/edit/:id', async (req, res, next) => {
     }
 });
 
+// Update assignment
 router.post('/edit/:id', async (req, res, next) => {
     try {
         let assignment = await Assignment.findById(req.params.id);
@@ -119,20 +91,10 @@ router.post('/edit/:id', async (req, res, next) => {
     }
 });
 
-router.get('/delete/:id', async (req, res, next) => {
-    try {
-        await Assignment.findByIdAndDelete(req.params.id);
-        res.redirect('/assignments');
-    }
-    catch (error) {
-        return next(error);
-    }
-});
-
+// Delete assignment
 router.post('/delete/:id', async (req, res, next) => {
     try {
         await Assignment.findByIdAndDelete(req.params.id);
-
         res.redirect('/assignments');
     }
     catch (error) {

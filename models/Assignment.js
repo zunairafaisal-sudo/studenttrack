@@ -1,14 +1,14 @@
-const mongoose = require('mongoose');
+let mongoose = require('mongoose');
 
-const Schema = mongoose.Schema;
+let AssignmentSchema = new mongoose.Schema({
 
-const AssignmentSchema = new Schema({
     title: String,
     course: String,
     dueDate: Date,
     priority: String,
     status: String,
     description: String
+
 });
 
-mongoose.model('Assignment', AssignmentSchema);
+module.exports = mongoose.model('Assignment', AssignmentSchema);
