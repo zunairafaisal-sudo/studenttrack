@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
+
+    <% /* Set the title of the page dynamically using the "title" variable passed from the server */ %>
+    <meta charset="UTF-8">
     <title><%= title %></title>
     <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
@@ -9,10 +12,12 @@
 
 <main class="container mt-5">
 
+    <% /* Display the title and description for the edit assignment page */ %>
     <h1>Edit Assignment</h1>
 
     <form method="post">
 
+        <% /* Form fields for editing assignment details, pre-filled with existing values */ %>
         <fieldset class="form-group">
             <label>Assignment Title</label>
             <input type="text" class="form-control"
@@ -21,6 +26,7 @@
                    required>
         </fieldset>
 
+        <% /* Form fields for editing assignment details pre-filled with existing values */ %>
         <fieldset class="form-group">
             <label>Course</label>
             <input type="text" class="form-control"
@@ -58,6 +64,7 @@
             <textarea name="description" class="form-control"><%= assignment.description %></textarea>
         </fieldset>
 
+        <% /* Form buttons for submission and cancellation */ %>
         <input type="submit" class="btn btn-success" value="Save Changes">
 
         <a href="/assignments">Cancel</a>

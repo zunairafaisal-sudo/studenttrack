@@ -1,15 +1,12 @@
-
-
-
+/* body styling */
 body {
-    background-color: #F4F6FA;
+    background-color: #F4F1EA;
     color: #26364A;
     font-family: Arial, sans-serif;
     margin: 0;
 }
 
-
-
+/* heading styling */
 h1 {
     color: #172B4D;
     text-align: center;
@@ -19,14 +16,14 @@ h2, h3 {
     color: #243F65;
 }
 
-
-
+/* navigation bar styling */
 .navbar {
-    background: linear-gradient(to right, #142B4A, #34577D);
+    background: linear-gradient(#142B4A, #34577D);
     padding: 20px;
     text-align: center;
 }
 
+/* navigation links */
 .navbar a {
     color: white;
     text-decoration: none;
@@ -34,27 +31,25 @@ h2, h3 {
 }
 
 .navbar a:hover {
-    color: #B8D0E8;
+    color: #E8DCC8;
 }
 
-
-
+/* main container */
 .main-container {
     width: 85%;
     margin: 30px auto;
 }
 
-
+/* assignment cards */
 .assignment-card {
-    background-color: white;
+    background: linear-gradient(#FFFFFF, #F1E8D9);
     border: 1px solid #D5DFEA;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 20px;
     margin: 20px 0;
 }
 
-
-
+/* buttons */
 button, .btn-primary, .btn-success,
 .btn-secondary, .btn-warning {
     background-color: #243F65;
@@ -64,39 +59,42 @@ button, .btn-primary, .btn-success,
     border-radius: 6px;
     text-decoration: none;
     cursor: pointer;
-    display: inline-block;
 }
 
 button:hover, .btn-primary:hover,
-.btn-success:hover {
+.btn-success:hover, .btn-secondary:hover,
+.btn-warning:hover {
     background-color: #456B96;
 }
 
-
+/* form page */
 .form-page {
     width: 90%;
     margin: 30px auto;
 }
 
+/* assignment form */
 .assignment-form {
-    background-color: white;
+    background: linear-gradient(#FFFFFF, #F1E8D9);
     border: 1px solid #D5DFEA;
     border-radius: 12px;
     padding: 40px;
     margin-bottom: 30px;
 }
 
+/* form groups */
 .form-group {
     margin-bottom: 22px;
 }
 
+/* form labels */
 label {
-    display: block;
     color: #243F65;
     margin-bottom: 8px;
     font-weight: bold;
 }
 
+/* form fields */
 input, select, textarea {
     width: 100%;
     padding: 12px;
@@ -109,10 +107,9 @@ textarea {
     height: 120px;
 }
 
-
-
+/* footer */
 .student-footer {
-    background: linear-gradient(to right, #142B4A, #34577D);
+    background: linear-gradient(#142B4A, #34577D);
     color: white;
     padding: 25px;
     text-align: center;
@@ -125,10 +122,20 @@ textarea {
     margin-bottom: 8px;
 }
 
+/* delete button */
+.delete-button {
+    background-color: #142B4A;
+    border-color: #142B4A;
+    color: white;
+}
 
+.delete-button:hover {
+    background-color: #34577D;
+    color: white;
+}
 
+/* mobile screen styling */
 @media screen and (max-width: 600px) {
-
     .main-container {
         width: 95%;
     }
@@ -142,8 +149,6 @@ textarea {
     }
 
     .navbar a {
-        display: block;
         margin: 10px;
     }
-
 }

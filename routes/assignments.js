@@ -91,10 +91,30 @@ router.post('/edit/:id', async (req, res, next) => {
     }
 });
 
-// Delete assignment
+// Display Delete Confirmation
+router.get('/delete/:id', async (req, res, next) => {
+    try {
+        let assignment = await Assignment.findById(req.params.id);
+
+        if (!assignment) {
+            return res.redirect('/assignments');
+        }
+
+        res.render('assignments/delete', {
+            title: 'Delete Assignment',
+            assignment: assignment
+        });
+    }
+    catch (error) {
+        return next(error);
+    }
+});
+
+//delete the assignment
 router.post('/delete/:id', async (req, res, next) => {
     try {
         await Assignment.findByIdAndDelete(req.params.id);
+
         res.redirect('/assignments');
     }
     catch (error) {

@@ -1,17 +1,22 @@
+
 let express = require('express');
 let router = express.Router();
 
 let Assignment = require('../models/Assignment');
 
-router.get('/', async (req, res, next) => {
-    try {
-        let assignments = await Assignment.find();
+/* GET home page. */
+router.get('/', function(req, res, next) {
+
+    Assignment.find()
+    .then(function(assignments) {
 
         let totalAssignments = assignments.length;
         let inProgress = 0;
         let completed = 0;
 
+        // Count the number of assignments in progress and completed
         for (let count = 0; count < assignments.length; count++) {
+
             if (assignments[count].status == 'In Progress') {
                 inProgress++;
             }
@@ -19,8 +24,10 @@ router.get('/', async (req, res, next) => {
             if (assignments[count].status == 'Completed') {
                 completed++;
             }
+
         }
 
+        // Render the index page with the assignment data
         res.render('index', {
             title: 'StudentTrack',
             assignments: assignments,
@@ -29,10 +36,12 @@ router.get('/', async (req, res, next) => {
             completed: completed
         });
 
-    }
-    catch (error) {
-        return next(error);
-    }
+    })
+    .catch(function(err) {
+        console.log(err);
+        res.redirect('/');
+    });
+
 });
 
 module.exports = router;

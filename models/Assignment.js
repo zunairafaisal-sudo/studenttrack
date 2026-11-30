@@ -1,6 +1,8 @@
 let mongoose = require('mongoose');
 
+
 let AssignmentSchema = new mongoose.Schema({
+
 
     title: String,
     course: String,
@@ -10,5 +12,6 @@ let AssignmentSchema = new mongoose.Schema({
     description: String
 
 });
+
 
 module.exports = mongoose.model('Assignment', AssignmentSchema);
